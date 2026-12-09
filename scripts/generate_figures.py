@@ -58,7 +58,7 @@ def make_fig1() -> None:
     ax1.scatter(m_hodge, y_hodge, s=78, marker="s", color="#C0392B", edgecolor="black", linewidth=0.7, zorder=4,
                 label=r"Exact Hodge duals $m \in \{3,4,5\}$ ($< \mathrm{DGS}=6$)")
     ax1.scatter(m_obstr, y_obstr, s=86, marker="^", color="#E67E22", edgecolor="black", linewidth=0.7, zorder=4,
-                label=r"Obstructed non-equinorm $m \in \{7,8\}$ (strict gap)")
+                label=r"Non-equinorm gaps: $m=7$ (proved), $m=8$ (num.)")
     ax1.scatter(m_design, y_design, s=84, marker="o", color="#1E8449", edgecolor="black", linewidth=0.7, zorder=5,
                 label=r"Exact $S^2$ spherical 5-designs ($m=6,9,10,12,15$)")
 
@@ -189,7 +189,7 @@ def make_fig2() -> None:
     ms = np.arange(3, 25)
     floor_l3 = (54.0 / 25.0) * (1.0 - 1.0 / ms) * (1.0 - 2.0 / ms)
     had_l3 = (8.0 / 3.0) * (1.0 - 1.0 / ms) * (1.0 - 2.0 / ms)
-    # Grover Lambda^3(G_m) for m=3..12 (grows as ~m^3/6 for large m, so show m=3..10 cleanly)
+    # Grover Lambda^3(G_m) for m=3..9 (diverges cubically as ~m^3/6; m=9 gives 1148/243 ~ 4.724)
     ms_g = np.arange(3, 10)
     grov_l3 = np.array([
         math.comb(int(m), 3) * ((1.0 - 6.0 / m) ** 4 + 48.0 * (m - 3) / (m ** 4))
@@ -208,19 +208,22 @@ def make_fig2() -> None:
     y_had_pts = [(8.0 / 3.0) * (1.0 - 1.0 / m) * (1.0 - 2.0 / m) for m in m_had_pts]
     ax2.scatter(m_had_pts, y_had_pts, s=55, color="#8E44AD", edgecolor="black", lw=0.6, zorder=4)
 
-    ax2.plot(ms_g, grov_l3, color="#E67E22", marker="^", markersize=5.8, lw=1.6,
-             label=r"Grover $\Lambda^3(G_m)$ (Thm. 5.2; $m=6,8$ weighing)")
+    ax2.plot(ms_g, grov_l3, color="#E67E22", marker="^", markersize=5.8, lw=1.8,
+             label=r"Grover $\Lambda^3(G_m) \sim m^3/6$ (Thm. 5.2; $m=6,8$ weighing)")
 
-    # Mark m=6 exact separation 6/5 > 1
+    # Mark m=6 exact separation 6/5 > 1 and explicit m=9 Grover divergence
     ax2.scatter([6], [1.2], s=85, color="#1E8449", edgecolor="black", lw=0.8, zorder=5)
     ax2.annotate(r"$m=6$: floor $\frac{6}{5} > 1$" + "\n" + r"($H_{20}/\sqrt{20} \notin \Lambda^3(\mathrm{O}(6))$)",
-                 xy=(6, 1.2), xytext=(8.6, 0.50), fontsize=8.0, color="#145A32",
+                 xy=(6, 1.2), xytext=(9.2, 0.45), fontsize=8.0, color="#145A32",
                  arrowprops=dict(arrowstyle="->", color="#1E8449", lw=0.8))
-    ax2.text(23.7, 2.02, r"$54/25 = 2.16$", fontsize=7.8, color="#1B6CA8", ha="right")
-    ax2.text(23.7, 2.74, r"$8/3 \approx 2.67$", fontsize=7.8, color="#6C3483", ha="right")
+    ax2.annotate(r"$m=9: \frac{1148}{243} \approx 4.72$" + "\n" + r"($\sim m^3/6 \to \infty$)",
+                 xy=(9, grov_l3[-1]), xytext=(3.1, 4.25), fontsize=7.9, color="#A04000",
+                 arrowprops=dict(arrowstyle="->", color="#E67E22", lw=0.8))
+    ax2.text(23.7, 2.00, r"$54/25 = 2.16$", fontsize=7.8, color="#1B6CA8", ha="right")
+    ax2.text(23.7, 2.76, r"$8/3 \approx 2.67$", fontsize=7.8, color="#6C3483", ha="right")
 
     ax2.set_xlim(2.5, 24.5)
-    ax2.set_ylim(0.25, 3.85)
+    ax2.set_ylim(0.25, 5.20)
     ax2.set_xlabel(r"Orthogonal matrix dimension $m$", fontsize=10.5)
     ax2.set_ylabel(r"Exterior $\ell^4$ norm $\|\Lambda^3(Q)\|_4^4$", fontsize=10.0)
     ax2.set_title(r"(b) $\Lambda^3(\mathrm{O}(m))$ universal floor vs. Hadamard & Grover", fontsize=10.3, pad=8)
