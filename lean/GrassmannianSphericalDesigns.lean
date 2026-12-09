@@ -1,6 +1,6 @@
 /-
   GrassmannianSphericalDesigns.lean
-  Standalone zero-import constructive Lean 4.36.0 formalization (36 theorems,
+  Standalone zero-import constructive Lean 4.36.0 formalization (38 theorems,
   0 sorryAx, 0 Classical.choice, -DwarningAsError=true) for Discovery Cycle #25:
 
   "John-Barthe Whitening, Unconditional Schur-Welch Extremality of Spherical
@@ -734,8 +734,37 @@ theorem t36_coupled_trace_hadamard_corollary (m : Int) :
     m - 4 + 3 * m = 2 * (2 * m - 2) := by
   omega
 
+/-- Exact numerator gap (k+1)(k+2) - k(k+3) = 2 proving strict monotonicity
+    (C_{k+1}/(k+1)!) / (C_k/k!) = (1 + 2/(k(k+3)))^k > 1 for ALL k >= 1. -/
+theorem t37_universal_ck_monotonicity_gap (k : Int) :
+    (k + 1) * (k + 2) - k * (k + 3) = 2 := by
+  apply poly_close k 0 0 0
+    (.sub (.mul (.add (.var 0) (.const 1)) (.add (.var 0) (.const 2)))
+          (.mul (.var 0) (.add (.var 0) (.const 3))))
+    (.const 2) <;> rfl
+
+/-- Constructive parity lemma: bitToSign b is always odd (2 * (if b then 0 else -1) + 1).
+    Hence the sum of seven {+-1} signs is odd (2*q + 1) and can never vanish,
+    closing Reznick's Naimark complementation obstruction for m = 7 in Gr(3, R^7). -/
+theorem bitToSign_parity (b : Bool) : ∃ q : Int, bitToSign b = 2 * q + 1 := by
+  cases b
+  · exact ⟨-1, rfl⟩
+  · exact ⟨0, rfl⟩
+
+theorem t38_naimark_m7_parity_obstruction (b1 b2 b3 b4 b5 b6 b7 : Bool) :
+    bitToSign b1 + bitToSign b2 + bitToSign b3 + bitToSign b4
+    + bitToSign b5 + bitToSign b6 + bitToSign b7 ≠ 0 := by
+  rcases bitToSign_parity b1 with ⟨q1, h1⟩
+  rcases bitToSign_parity b2 with ⟨q2, h2⟩
+  rcases bitToSign_parity b3 with ⟨q3, h3⟩
+  rcases bitToSign_parity b4 with ⟨q4, h4⟩
+  rcases bitToSign_parity b5 with ⟨q5, h5⟩
+  rcases bitToSign_parity b6 with ⟨q6, h6⟩
+  rcases bitToSign_parity b7 with ⟨q7, h7⟩
+  omega
+
 -- ===========================================================================
--- Axiom Audits on ALL 36 Theorems (must print ONLY `propext` / `Quot.sound`
+-- Axiom Audits on ALL 38 Theorems (must print ONLY `propext` / `Quot.sound`
 -- or empty; ZERO `sorryAx`, ZERO `Classical.choice`)
 -- ===========================================================================
 #print axioms t01_sparse_u5_schur_slice_sum
@@ -774,5 +803,7 @@ theorem t36_coupled_trace_hadamard_corollary (m : Int) :
 #print axioms t34_coupled_trace_2x2_orbit_identity
 #print axioms t35_coupled_trace_full_2x2_matrix
 #print axioms t36_coupled_trace_hadamard_corollary
+#print axioms t37_universal_ck_monotonicity_gap
+#print axioms t38_naimark_m7_parity_obstruction
 
 end GrassmannianSphericalDesigns

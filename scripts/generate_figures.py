@@ -112,7 +112,7 @@ def make_fig1() -> None:
     ax2.plot(r2, quad_line, color="#5D6D7E", linestyle=":", lw=1.2,
              label=r"Quadratic core $\frac{1944}{25} + \frac{27}{5}\|H_4\|_F^2$")
     ax2.plot(r2, sharp_lower, color="#1B6CA8", lw=1.8,
-             label=r"Sharp lower bound ($\geq \frac{1944}{25} + 3\|H_4\|_F^2$)")
+             label=r"Octahedral/cubic ray bound ($\geq \frac{1944}{25} + 3\|H_4\|_F^2$)")
     ax2.plot(r2, schur_lower, color="#C0392B", linestyle="--", lw=1.8,
              label=r"Schur-Welch lower bound ($\sqrt{1144/1323} < 1$, Thm. 3.3)")
     ax2.axhline(phi0, color="#1E8449", linestyle="-.", lw=1.2, alpha=0.85)
@@ -173,14 +173,14 @@ def make_fig2() -> None:
                  arrowprops=dict(arrowstyle="->", color="#1E8449", lw=0.8))
     ax1.annotate(r"$k=4: \frac{80}{27} \approx 2.96$ ($D_4$)", xy=(4, 80.0 / 27.0), xytext=(4.4, 1.85), fontsize=8.2, color="#922B21",
                  arrowprops=dict(arrowstyle="->", color="#C0392B", lw=0.8))
-    ax1.annotate(r"$k=10: 10.67$", xy=(10, ck_over_kfact[-1]), xytext=(7.2, 10.2), fontsize=8.4, color="#922B21",
+    ax1.annotate(r"$k=10: 10.66$", xy=(10, ck_over_kfact[-1]), xytext=(7.2, 10.2), fontsize=8.4, color="#922B21",
                  arrowprops=dict(arrowstyle="->", color="#C0392B", lw=0.8))
 
     ax1.set_xlim(0.7, 10.4)
     ax1.set_ylim(0.4, 11.8)
     ax1.set_xticks(ks)
     ax1.set_xlabel(r"Exterior power degree $k$", fontsize=10.5)
-    ax1.set_ylabel(r"Asymptotic $\ell^4$ ceiling $\lim_{m\to\infty} \min \|\Lambda^k(Q)\|_4^4$", fontsize=9.8)
+    ax1.set_ylabel(r"Spherical 4-design ceiling $C_k / k!$", fontsize=9.8)
     ax1.set_title(r"(a) Divergent $\Theta(k^2)$ non-Hadamard barrier on $\Lambda^k(\mathrm{O}(m))$", fontsize=10.3, pad=8)
     ax1.grid(True, alpha=0.25, linestyle=":")
     ax1.legend(loc="upper left", fontsize=7.6)
@@ -260,7 +260,7 @@ def make_fig3() -> None:
     exact_txt = [
         r"$\frac{18}{5} = 3.600$",
         r"$\frac{225}{128} \approx 1.758$",
-        r"$\frac{99}{80} = 1.238$",
+        r"$\frac{99}{80} = 1.2375$",
         r"$1$ (exact!)",
     ]
     for bar, txt in zip(bars, exact_txt):

@@ -24,7 +24,7 @@ Complete 5-layer formally and computationally verified artifact accompanying the
 ## 5-Layer Verification Suite
 
 - **Layer 1 (`verify_grassmannian_4designs_exterior.py`):** AST-pure (`0 float`, `0 complex`, `0 ast.Div`) exact-$\mathbb{Q}/\mathbb{Q}(\sqrt{5})$ verifier (`16/16 PASS`) emitting `MANIFEST.json`.
-- **Layer 2 (`lean/GrassmannianSphericalDesigns.lean`):** Standalone zero-import constructive Lean 4.36.0 (`36` theorems, `-DwarningAsError=true`, `0 sorryAx`, `0 Classical.choice`).
+- **Layer 2 (`lean/GrassmannianSphericalDesigns.lean`):** Standalone zero-import constructive Lean 4.36.0 (`38` theorems, `-DwarningAsError=true`, `0 sorryAx`, `0 Classical.choice`).
 - **Layer 3 (`tests/test_adversarial.py`):** Adversarial `pytest` suite covering numerical Grassmannians, John–Barthe whitening, Hodge duality, $D_4$ 24-cell, Hadamard/Grover exterior powers, coupled trace identity, every manuscript table entry, and Lean source integrity.
 - **Layer 4 (`scripts/generate_figures.py`):** 3× 300-DPI STIX publication figures (`paper/figures/`).
 - **Layer 5 (`paper/main.tex`, `paper/references.bib`):** 100% self-contained LaTeX manuscript compiling cleanly with `0` overfull boxes and `0` warnings.

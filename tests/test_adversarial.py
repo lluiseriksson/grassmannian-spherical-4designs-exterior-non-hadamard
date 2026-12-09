@@ -355,6 +355,11 @@ def test_all_manuscript_table_entries_exact() -> None:
         if c2_exp is not None:
             assert Fraction(k + 2, 2 * (k ** 2) * (k + 1)) == c2_exp
 
+    # Verify Figure 2(a) k=10 rounding (10.66) and Figure 3(a) 4-cube ratio (1.2375)
+    c10_over_10fact = Fraction(11 * 12, 2) / (Fraction(12, 10) ** 10)
+    assert round(float(c10_over_10fact), 2) == 10.66
+    assert Fraction(99, 80) == Fraction(12375, 10000)
+
 
 def test_lean_source_integrity_and_theorem_count() -> None:
     lean_file = ROOT / "lean" / "GrassmannianSphericalDesigns.lean"
@@ -367,5 +372,5 @@ def test_lean_source_integrity_and_theorem_count() -> None:
     assert not any(line.lstrip().startswith("import ") for line in src.splitlines())
     thms = re.findall(r"^theorem\s+(t\d+_\w+)", src, flags=re.MULTILINE)
     prints = re.findall(r"^#print axioms\s+(t\d+_\w+)", src, flags=re.MULTILINE)
-    assert len(thms) == 36
+    assert len(thms) == 38
     assert thms == prints
