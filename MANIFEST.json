@@ -1,0 +1,88 @@
+{
+  "script": "verify_grassmannian_4designs_exterior.py",
+  "script_sha256": "7ec729fb51edd5251482e16e7e3e2fee68d75bb6962814312bde32512057372e",
+  "passed": 16,
+  "total": 16,
+  "checks": [
+    {
+      "id": "C01",
+      "status": "PASS",
+      "message": "AST purity: 0 violations (0 float, 0 complex, 0 ast.Div)"
+    },
+    {
+      "id": "C02",
+      "status": "PASS",
+      "message": "Exact Phi(M_iso)=1944/25, linear=0, quadratic c2=27/5 on all 9 H_4(R^3) basis vectors"
+    },
+    {
+      "id": "C03",
+      "status": "PASS",
+      "message": "All 9 H_4(R^3) Schur slices ||M_u||_F^2 = (572/245)||u||_F^2; u5 has 5 nonzero pairs; gap 1144 < 1323"
+    },
+    {
+      "id": "C04",
+      "status": "PASS",
+      "message": "Oct: ||H||^2=54/5, Phi(H)=648/25, Phi(M)=162; Cube: ||H||^2=24/5, Phi(H)=-192/25, Phi(M)=96; exact ratio^2 = 8/15"
+    },
+    {
+      "id": "C05",
+      "status": "PASS",
+      "message": "m=6 exact Q(sqrt(5)) 4-design verified; ||u1^u2^u3||_4^4 = 3/50"
+    },
+    {
+      "id": "C06",
+      "status": "PASS",
+      "message": "m=10 exact Q(sqrt(5)) 4-design verified; ||u1^u2^u3||_4^4 = 81/6250"
+    },
+    {
+      "id": "C07",
+      "status": "PASS",
+      "message": "m=15 exact Q(sqrt(5)) 4-design verified; ||u1^u2^u3||_4^4 = 12/3125"
+    },
+    {
+      "id": "C08",
+      "status": "PASS",
+      "message": "D4 24-cell (k=4, m=12) exact 4-design; sum_det4=5760, ||u1^..^u4||_4^4=5/1458 == C4/12^4=5/1458"
+    },
+    {
+      "id": "C09",
+      "status": "PASS",
+      "message": "Exact C_k (k=1..6) verified via telescoping Beta product; Lambda^k asymptotes C_k/k! strictly increasing"
+    },
+    {
+      "id": "C10",
+      "status": "PASS",
+      "message": "All 512 {+-1}^{3x3} dets in {0,+-4}; Lambda^3(H_4/2)=W(4,4)/2 & Lambda^3(H_8/sqrt(8))=W(56,32)/(4*sqrt(2))"
+    },
+    {
+      "id": "C11",
+      "status": "PASS",
+      "message": "All-k Grover Lambda^k(G_m) norms and twin weighing families W(C(2k,k), k^2) & W(C(2k+2,k), (k+1)^2) verified"
+    },
+    {
+      "id": "C12",
+      "status": "PASS",
+      "message": "Lambda^3(O(m)) floor = (54/25)(1-1/m)(1-2/m) -> 2.16; at m=6 gives 6/5 > 1 (separating O(20) Hadamard)"
+    },
+    {
+      "id": "C13",
+      "status": "PASS",
+      "message": "Exact coupled exterior-square trace identity verified on H4/2, G5, G6, and arbitrary rational M4"
+    },
+    {
+      "id": "C14",
+      "status": "PASS",
+      "message": "Universal c2(k)/E_k verified k=2..10; S^3 polytopes: cross=3/32, simp=375/8192, cube=33/1024 > E4=5/192"
+    },
+    {
+      "id": "C15",
+      "status": "PASS",
+      "message": "k=2 John-Barthe reproof: E_2=3/8 -> C_2=3; exact m=3 (1/3) and m=4 (3/16) saturation"
+    },
+    {
+      "id": "C16",
+      "status": "PASS",
+      "message": "DGS bounds {2: 3, 3: 6, 4: 10, 5: 15}; Hodge-dual exact minima m=3 (1), m=4 (1/4), m=5 (3/25) all > 324/(25 m^3)"
+    }
+  ]
+}

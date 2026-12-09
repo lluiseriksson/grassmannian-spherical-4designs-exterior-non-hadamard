@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Or}{\mathrm{O}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{\textbf{John--Barthe Whitening, Unconditional Schur--Welch Extremality of Spherical 4-Designs on Real Grassmannians, and Divergent Non-Hadamard Ceilings on Higher Exterior Powers}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, Sweden\\
+\footnotesize \href{https://github.com/lluiseriksson/grassmannian-spherical-4designs-exterior-non-hadamard}{\texttt{github.com/lluiseriksson/grassmannian-spherical-4designs-exterior-non-hadamard}}}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Minimizing the entrywise $\ell^4$ norm of Pl\"ucker coordinates $\|u_1 \wedge \dots \wedge u_k\|_4^4$ on real Grassmannians $\Gr(k, \R^m)$ governs both geometric volume dispersion of tight frames and universal non-Hadamard barriers on exterior powers $\Lambda^k(\Or(m)) \subset \Or(\binom{m}{k})$. While the $k=2$ floor $3/m^2$ was recently established via planar sum-of-squares duality, higher exterior degrees $k \ge 3$ encounter genuine non-Abelian spherical harmonics and cubic curvature. Here we resolve the $k=3$ Grassmannian problem unconditionally and establish the universal all-$k$ architecture through five self-contained results. First, minimizing a quartic John--Barthe potential over $\SL(k,\R)$-whitening transforms proves a universal reduction for all $k \ge 1$ and $m \ge k$: every $U \in \Gr(k,\R^m)$ satisfies $\|u_1\wedge\dots\wedge u_k\|_4^4 \ge \frac{k^{2k}}{k!\,m^k}\inf_{\mu}\E_{\mu^{\otimes k}}[\det(x_1,\dots,x_k)^4]$ over isotropic probability measures $\mu$ on $S^{k-1}$. Second, an elementary Gram--Schmidt Beta product yields the exact Haar moment $E_k = \frac{k!(k+2)!}{2k^k(k+2)^k}$ and proves universal strict quadratic stability $c_2(k)/E_k = \frac{k+2}{2k^2(k+1)} > 0$ for every spherical $4$-design in every dimension $k \ge 2$. Third, for $k=3$ ($S^2$), combining the Welch bound $\|H_4\|_F^2 \le 54/5$ with an exact $\SO(3)$-Schur slice identity $\|M_u\|_F^2 = \frac{572}{245}\|u\|_F^2$ on $\mathcal{H}_4(\R^3)$ (verified by hand from five nonzero pairs of $u_5 = z(x^3-3xy^2)$) closes the purely rational inequality $1144 < 1323$, proving unconditionally that $\E_{\mu^{\otimes 3}}[\det(x,y,z)^4] \ge 8/75$ and $\min_{\Gr(3,\R^m)} \|u_1\wedge u_2\wedge u_3\|_4^4 \ge 324/(25m^3)$, with equality if and only if $U$ yields a projective $2$-design (antipodal spherical $5$-design) on $S^2$. This reveals a sharp arithmetic-geometric phase transition: exact saturation over $\Q(\sqrt{5})$ by the icosahedron ($m=6$), dodecahedron ($m=10$), icosidodecahedron ($m=15$), and $m=9$; exact Hodge-dual solutions below the Delsarte--Goethals--Seidel bound ($m=3,4,5 \mapsto 1, 1/4, 3/25$); and strict non-equinorm symmetry breaking at the design-obstructed dimensions $m \in \{7,8\}$. Fourth, on $\Lambda^3(\Or(m))$ we deduce the universal non-Hadamard floor $\|\Lambda^3(Q)\|_4^4 \ge \frac{54}{25}(1-1/m)(1-2/m) \to 2.16$ (separating $\Lambda^3(\Or(6)) \subset \Or(20)$ from $H_{20}/\sqrt{20}$ via $6/5 > 1$), show that the $D_4$ $24$-cell saturates $C_4/12^4 = 5/1458$ in $\Gr(4,12)$, and prove that the design barrier $C_k/k! \sim k^2/(2e^2)$ diverges quadratically in $k$. Fifth, we prove an exact Hadamard $\Lambda^3$ weighing law $\Lambda^3(H_m/\sqrt{m}) = 4m^{-3/2}W(\binom{m}{3}, m^3/16)$, all-$k$ Grover exterior laws generating twin infinite weighing families $W(\binom{2k}{k}, k^2)$ and $W(\binom{2k+2}{k}, (k+1)^2)$, and an exact coupled exterior-square trace identity for arbitrary $Q \in \R^{m\times m}$. All algebraic certificates are machine-checked across five verification layers, including 36 zero-import constructive Lean~4.36.0 theorems with zero \texttt{sorryAx} and zero \texttt{Classical.choice}.
+\end{abstract}
+
+\section{Introduction}
+
+For any orthogonal matrix $Q \in \Or(N)$, the entrywise $\ell^4$ norm satisfies the elementary Cauchy--Schwarz floor $\|Q\|_4^4 \coloneqq \sum_{i,j=1}^N Q_{ij}^4 \ge 1$, attained if and only if $\sqrt{N}Q$ is a real Hadamard matrix. When $Q$ is constrained to lie in an exterior-power representation $\Lambda^k(\Or(m)) \subset \Or(\binom{m}{k})$—whose entries are the $k\times k$ minors of an $m\times m$ orthogonal matrix—this Hadamard floor becomes unattainable as soon as $k \ge 2$ and $m$ is large. In~\cite{eriksson2026plucker}, it was shown for $k=2$ that every $2$-plane $U \in \Gr(2,\R^m)$ satisfies the sharp Pl\"ucker $\ell^4$ floor $\|u_1 \wedge u_2\|_4^4 \ge \frac{3}{m^2}$, implying the universal $\Lambda^2(\Or(m))$ non-Hadamard barrier $\|\Lambda^2(Q)\|_4^4 \ge \frac{3}{2}(1-\frac{1}{m}) \to \frac{3}{2} > 1$ (with direct consequences for stabilizer R\'enyi magic of two-qubit gates via $\mathrm{Ad}(\mathrm{SU}(4)) = \Lambda^2(\SO(6))$).
+
+Passing from $k=2$ to $k \ge 3$ crosses a profound structural threshold. On the circle $S^1$ ($k=2$), the fourth power of the $2\times 2$ determinant $\sin^4(\theta_1-\theta_2) = \frac{3}{8} - \frac{1}{2}\cos(2(\theta_1-\theta_2)) + \frac{1}{8}\cos(4(\theta_1-\theta_2))$ decomposes into Abelian characters with strictly positive degree-$4$ coefficient, making global minimality of spherical $4$-designs immediate. On $S^{k-1}$ for $k \ge 3$, however, $\det(x_1,\dots,x_k)^4$ is a multilinear degree-$k$ functional of the fourth-moment tensor $M_4 = k^2 \E_\mu[x^{\otimes 4}]$, introducing \emph{cubic} ($k=3$) and higher-degree harmonic self-interactions $\Phi(H_4)$ that can take strictly negative values (for instance on the $3$-cube in $S^2$). A priori, it is far from obvious whether spherical $4$-designs remain global minimizers of $\E_{\mu^{\otimes k}}[\det^4]$, whether non-equinorm frames in $\Gr(k,\R^m)$ can undercut isotropic measures, or how the non-Hadamard barrier behaves as $k$ grows.
+
+In this work we synthesize convex geometry (John--Barthe isotropic positions~\cite{john1948extremum,barthe1998reverse}), $\SO(3)$-representation theory (Schur's lemma on $\mathcal{H}_4(\R^3)$), frame theory (Welch bounds~\cite{welch1974lower}), spherical designs~\cite{delsarte1977spherical,reznick1995some,hardin1996mclaren}, Hodge duality, and combinatorial weighing matrices~\cite{geramita1979orthogonal} to resolve these questions:
+\begin{enumerate}
+  \item \textbf{Universal $\SL(k,\R)$ John--Barthe Whitening (Theorem~\ref{thm:john-barthe}):} A five-line variational argument eliminates all row-norm heterogeneity and reduces $\min_{\Gr(k,\R^m)} \|u_1\wedge\dots\wedge u_k\|_4^4$ to the Sylvester--Busemann $L^4$ volume problem~\cite{busemann1953volume} over isotropic probability measures on $S^{k-1}$ for every $k \ge 1, m \ge k$.
+  \item \textbf{All-$k$ Rigidity \& $k=3$ Schur--Welch Closure (Lemma~\ref{lem:haar-c2}, Theorem~\ref{thm:gr3-main}, Proposition~\ref{prop:phase-transition}):} We prove $E_k = \frac{k!(k+2)!}{2k^k(k+2)^k}$ and universal quadratic stability $c_2(k)/E_k = \frac{k+2}{2k^2(k+1)} > 0$ for all $k \ge 2$ via a three-line two-point kernel identity. For $k=3$, a purely rational $\SO(3)$-Schur slice norm ($\|M_u\|_F^2 = \frac{572}{245}\|u\|_F^2$, verified by hand via five sparse pairs) paired with the Welch bound $\|H_4\|_F^2 \le 54/5$ closes the strict inequality $1144 < 1323$, unconditionally establishing $\|u_1\wedge u_2\wedge u_3\|_4^4 \ge 324/(25m^3)$ on $\Gr(3,\R^m)$ with equality if and only if the rows form an antipodal spherical $5$-design on $S^2$. Together with Hodge duality $\Gr(k,\R^m)\cong \Gr(m-k,\R^m)$, this maps the entire arithmetic-geometric landscape across $m \ge 3$.
+  \item \textbf{Divergent $\Theta(k^2)$ Exterior Ceilings \& $D_4$ Saturation (Theorem~\ref{thm:divergent-ck}, Corollary~\ref{cor:lambda3-om}):} We establish the unconditional floor $\|\Lambda^3(Q)\|_4^4 \ge \frac{54}{25}(1-\frac{1}{m})(1-\frac{2}{m}) \to 2.16$ (separating $\Lambda^3(\Or(6)) \subset \Or(20)$ from $H_{20}/\sqrt{20}$ via $\frac{6}{5} > 1$), prove exact $D_4$ $24$-cell saturation at $k=4, m=12$ ($\frac{5}{1458}$), and show that the spherical $4$-design ceiling $C_k/k! \sim \frac{k^2}{2e^2}$ diverges quadratically in $k$.
+  \item \textbf{Higher-Exterior Weighing Laws \& Coupled Trace Identity (Theorems~\ref{thm:hadamard-lambda3}--\ref{thm:coupled-trace}):} We prove that $\Lambda^3(H_m/\sqrt{m})$ is always an exact weighing matrix $\frac{4}{m^{3/2}}W(\binom{m}{3}, \frac{m^3}{16})$ exceeding the design floor by the universal factor $\frac{100}{81}$; derive exact all-$k$ Grover norms $\Lambda^k(G_m)$ producing two infinite weighing families $W(\binom{2k}{k}, k^2)$ and $W(\binom{2k+2}{k}, (k+1)^2)$; and prove an exact coupled exterior-square trace identity for arbitrary $Q \in \R^{m\times m}$.
+\end{enumerate}
+
+Every algebraic identity, exact $\Q(\sqrt{5})$ design check, exhaustive $\{\pm 1\}^{3\times 3}$ minor parity check, and numerical bound is independently audited across five verification layers, including a standalone zero-import constructive Lean~4.36.0 formalization of 36 theorems with zero \texttt{sorryAx} and zero \texttt{Classical.choice}.
+
+\section{Universal \texorpdfstring{$\SL(k,\R)$}{SL(k,R)} John--Barthe Whitening and Hodge Duality}
+
+Let $\Gr(k,\R^m)$ denote the Grassmannian of $k$-dimensional subspaces of $\R^m$, represented by $m\times k$ matrices $U = [u_1 \mid \dots \mid u_k]$ with orthonormal columns ($U^T U = I_k$) and row vectors $r_1, \dots, r_m \in \R^k$, so that $\sum_{i=1}^m r_i r_i^T = I_k$. The Pl\"ucker $\ell^4$ functional is independent of the choice of orthonormal basis of $\operatorname{col}(U)$ and equals
+\begin{equation}\label{eq:plucker-l4}
+  \|u_1 \wedge \dots \wedge u_k\|_4^4 \;=\; \sum_{1 \le i_1 < \dots < i_k \le m} \det(r_{i_1}, \dots, r_{i_k})^4.
+\end{equation}
+Let $\mathcal{P}_{\mathrm{iso}}(S^{k-1})$ denote the set of Borel probability measures $\mu$ on the unit sphere $S^{k-1} \subset \R^k$ satisfying the isotropy condition $\E_{x\sim\mu}[xx^T] = \frac{1}{k} I_k$.
+
+\begin{theorem}[Universal $\SL(k,\R)$ John--Barthe Whitening Reduction]\label{thm:john-barthe}
+For every $k \ge 1$, every $m \ge k$, and every $U \in \Gr(k,\R^m)$ with rows $r_1,\dots,r_m \in \R^k$,
+\begin{equation}\label{eq:john-barthe-main}
+  \|u_1 \wedge \dots \wedge u_k\|_4^4 \;\ge\; \frac{k^{2k}}{k!\,m^k} \inf_{\mu \in \mathcal{P}_{\mathrm{iso}}(S^{k-1})} \E_{\mu^{\otimes k}}\!\bigl[\det(x_1,\dots,x_k)^4\bigr].
+\end{equation}
+Equality holds if and only if $U$ is equinorm ($\|r_i\|^2 = \frac{k}{m}$ for all $i=1,\dots,m$) and the uniform discrete probability measure $\mu_U = \frac{1}{m}\sum_{i=1}^m \delta_{r_i/\|r_i\|}$ achieves the infimum on the right-hand side.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{S}_1^+ \coloneqq \{A \in \Sym^+(k) : \det A = 1\}$ be the smooth closed manifold of symmetric positive-definite $k\times k$ matrices of unit determinant, and define the smooth quartic potential
+\begin{equation*}
+  F(A) \;\coloneqq\; \sum_{i=1}^m (r_i^T A r_i)^2, \qquad A \in \mathcal{S}_1^+.
+\end{equation*}
+Since $\sum_{i=1}^m r_i r_i^T = I_k$, we have $\sum_{i=1}^m r_i^T A r_i = \Tr(A)$. By Cauchy--Schwarz,
+\begin{equation}\label{eq:jb-coercive}
+  F(A) \;\ge\; \frac{1}{m}\left(\sum_{i=1}^m r_i^T A r_i\right)^2 \;=\; \frac{1}{m}(\Tr A)^2 \;\ge\; \frac{1}{m}\lambda_{\max}(A)^2.
+\end{equation}
+Since $\det A = 1$ forces $\lambda_{\min}(A) \ge \lambda_{\max}(A)^{-(k-1)}$, any divergent sequence in $\mathcal{S}_1^+$ satisfies $\lambda_{\max}(A) \to \infty$ and hence $F(A) \to \infty$. Thus $F$ is coercive on $\mathcal{S}_1^+$ and attains a global minimum at some $A_* \in \mathcal{S}_1^+$.
+
+For every symmetric tangent perturbation $H \in \Sym(k)$ satisfying $\Tr(A_*^{-1} H) = 0$, first-order stationarity yields
+\begin{equation*}
+  0 \;=\; \left.\frac{d}{dt}\right|_{t=0} F(A_* + tH) \;=\; 2 \left\langle \sum_{i=1}^m (r_i^T A_* r_i)\,r_i r_i^T,\; H \right\rangle_F.
+\end{equation*}
+Hence there exists a Lagrange multiplier $\lambda \in \R$ such that $\sum_{i=1}^m (r_i^T A_* r_i)\,r_i r_i^T = \lambda A_*^{-1}$. Define the whitened row vectors $\hat{r}_i \coloneqq A_*^{1/2} r_i \in \R^k$ and $\hat{S} \coloneqq F(A_*) = \sum_{i=1}^m \|\hat{r}_i\|^4$. Conjugating by $A_*^{1/2}$ produces
+\begin{equation*}
+  \sum_{i=1}^m \|\hat{r}_i\|^2\,\hat{r}_i \hat{r}_i^T \;=\; \lambda I_k, \qquad \text{and taking traces gives } \lambda = \frac{\hat{S}}{k} > 0.
+\end{equation*}
+Consequently, the discrete weighted probability measure $\hat{\mu} \coloneqq \sum_{i : \hat{r}_i \ne 0} \frac{\|\hat{r}_i\|^4}{\hat{S}}\,\delta_{\hat{r}_i/\|\hat{r}_i\|}$ lies in $\mathcal{P}_{\mathrm{iso}}(S^{k-1})$: its weights sum to $1$, and $\E_{\hat{\mu}}[xx^T] = \frac{1}{\hat{S}}\sum_{i=1}^m \|\hat{r}_i\|^2 \hat{r}_i \hat{r}_i^T = \frac{1}{k} I_k$.
+
+Because $\det(A_*^{1/2}) = (\det A_*)^{1/2} = 1$, every $k\times k$ minor is invariant under whitening: $\det(\hat{r}_{i_1}, \dots, \hat{r}_{i_k}) = \det(r_{i_1}, \dots, r_{i_k})$. Expanding the $k$-fold expectation over $\hat{\mu}^{\otimes k}$ (where repeated indices have zero determinant) yields
+\begin{align*}
+  \E_{\hat{\mu}^{\otimes k}}\!\bigl[\det(x_1,\dots,x_k)^4\bigr]
+  &= \frac{1}{\hat{S}^k} \sum_{i_1,\dots,i_k=1}^m \|\hat{r}_{i_1}\|^4 \cdots \|\hat{r}_{i_k}\|^4 \det\!\left(\frac{\hat{r}_{i_1}}{\|\hat{r}_{i_1}\|}, \dots, \frac{\hat{r}_{i_k}}{\|\hat{r}_{i_k}\|}\right)^4 \\
+  &= \frac{k!}{\hat{S}^k} \sum_{1 \le i_1 < \dots < i_k \le m} \det(\hat{r}_{i_1}, \dots, \hat{r}_{i_k})^4
+  \;=\; \frac{k!}{\hat{S}^k}\|u_1 \wedge \dots \wedge u_k\|_4^4.
+\end{align*}
+Finally, combining~\eqref{eq:jb-coercive} with the AM--GM inequality $\Tr(A_*) \ge k(\det A_*)^{1/k} = k$ (formalized constructively for $k=3$ in Lean~4, \texttt{t09}--\texttt{t10}) gives
+\begin{equation}\label{eq:jb-shat}
+  \hat{S} \;\ge\; \frac{1}{m}(\Tr A_*)^2 \;\ge\; \frac{k^2}{m},
+\end{equation}
+with equality if and only if $A_* = I_k$ (equality in AM--GM) and all $\|r_i\|^2 = r_i^T A_* r_i$ coincide, i.e., $\|r_i\|^2 = \frac{k}{m}$ (equality in Cauchy--Schwarz). Substituting $\hat{S}^k \ge k^{2k}/m^k$ yields~\eqref{eq:john-barthe-main} and its equality characterization.
+\end{proof}
+
+\begin{corollary}[Two-Line $k=2$ Reproof and Hodge Duality]\label{cor:k2-hodge}
+\leavevmode
+\begin{enumerate}
+  \item For $k=2$, every $\mu \in \mathcal{P}_{\mathrm{iso}}(S^1)$ satisfies $\E_\mu[e^{2i\theta}] = 0$, hence $\E_{\mu^{\otimes 2}}[\sin^4(\theta_1-\theta_2)] = \frac{3}{8} + \frac{1}{8}|\E_\mu[e^{4i\theta}]|^2 \ge \frac{3}{8}$, immediately recovering $\|u_1 \wedge u_2\|_4^4 \ge \frac{2^4}{2!\,m^2}\cdot\frac{3}{8} = \frac{3}{m^2}$~\cite{eriksson2026plucker}.
+  \item For all $1 \le k \le m-1$ and every $U \in \Gr(k,\R^m)$ with orthogonal complement $U^\perp \in \Gr(m-k,\R^m)$, the Hodge star maps the Pl\"ucker coordinates of $U$ bijectively onto those of $U^\perp$ up to signs, giving the exact duality
+  \begin{equation}\label{eq:hodge-duality}
+    \min_{U \in \Gr(k,\R^m)} \|u_1 \wedge \dots \wedge u_k\|_4^4 \;=\; \min_{V \in \Gr(m-k,\R^m)} \|v_1 \wedge \dots \wedge v_{m-k}\|_4^4.
+  \end{equation}
+\end{enumerate}
+\end{corollary}
+
+\section{All-\texorpdfstring{$k$}{k} Quadratic Stability and Unconditional Schur--Welch Extremality on \texorpdfstring{$S^2$}{S2} and \texorpdfstring{$\Gr(3,\R^m)$}{Gr(3,Rm)}}
+
+Recall that a measure $\mu \in \mathcal{P}(S^{k-1})$ is a \emph{spherical $4$-design} (equivalently, an antipodal spherical $5$-design or projective $2$-design when symmetrized under $x \mapsto -x$) if $\E_\mu[P(x)] = \E_{\sigma}[P(x)]$ for every polynomial $P$ of degree at most $4$, where $\sigma = \sigma_{k-1}$ denotes the normalized Haar probability measure on $S^{k-1}$. For any $\mu \in \mathcal{P}_{\mathrm{iso}}(S^{k-1})$, define the scaled fourth-moment tensor $M_4(\mu) \coloneqq k^2 \E_\mu[x^{\otimes 4}] \in \Sym^4(\R^k)$ and its harmonic deviation
+\begin{equation*}
+  H_4(\mu) \;\coloneqq\; M_4(\mu) - M_{\mathrm{iso}}, \qquad M_{\mathrm{iso}} \coloneqq k^2 \E_\sigma[x^{\otimes 4}].
+\end{equation*}
+Contracting any two indices of $M_4(\mu)$ yields $k^2 \E_\mu[\|x\|^2 x^{\otimes 2}] = k^2 \cdot \frac{1}{k} I_k = k I_k$, matching the contraction of $M_{\mathrm{iso}}$ identically. Therefore every pairwise contraction of $H_4(\mu)$ vanishes, so $H_4(\mu)$ lies strictly in the irreducible $\Or(k)$-space $\mathcal{H}_4(\R^k)$ of totally symmetric, completely traceless $4$-tensors (equivalently, degree-$4$ solid spherical harmonics on $\R^k$), orthogonal to $M_{\mathrm{iso}}$ in the Frobenius inner product $\langle A, B \rangle_F = \sum_{i_1,\dots,i_4} A_{i_1 i_2 i_3 i_4} B_{i_1 i_2 i_3 i_4}$.
+
+\begin{lemma}[Exact Telescoping Haar Moment and Universal All-$k$ Quadratic Stability]\label{lem:haar-c2}
+For every dimension $k \ge 1$, the Haar fourth volume moment equals
+\begin{equation}\label{eq:ek-closed}
+  E_k \;\coloneqq\; \E_{\sigma_{k-1}^{\otimes k}}\!\bigl[\det(x_1,\dots,x_k)^4\bigr] \;=\; \frac{k!\,(k+2)!}{2\,k^k(k+2)^k}.
+\end{equation}
+Moreover, for every $k \ge 2$ and every $\mu = \sigma_{k-1} + \delta \in \mathcal{P}_{\mathrm{iso}}(S^{k-1})$ with harmonic deviation $H_4 = H_4(\mu) \in \mathcal{H}_4(\R^k)$, the multilinear expansion of $\E_{\mu^{\otimes k}}[\det(x_1,\dots,x_k)^4]$ in powers of $\delta$ has vanishing linear term and strictly positive universal quadratic term:
+\begin{equation}\label{eq:universal-c2}
+  \E_{\mu^{\otimes k}}\!\bigl[\det(x_1,\dots,x_k)^4\bigr] \;=\; E_k \;+\; \frac{k+2}{2\,k^2(k+1)}\,E_k\,\|H_4\|_F^2 \;+\; \sum_{r=3}^{k} \binom{k}{r} \int \det^4\,d\delta^{\otimes r}\,d\sigma_{k-1}^{\otimes(k-r)}.
+\end{equation}
+In particular, every spherical $4$-design on $S^{k-1}$ is a strict local minimizer of $\E_{\mu^{\otimes k}}[\det^4]$ within $\mathcal{P}_{\mathrm{iso}}(S^{k-1})$ (modulo its $4$-moment equivalence class).
+\end{lemma}
+
+\begin{proof}
+For~\eqref{eq:ek-closed}, write $\det(x_1,\dots,x_k)^4 = \prod_{r=1}^k \dist(x_r, V_{r-1})^4$, where $V_{r-1} = \operatorname{span}(x_1,\dots,x_{r-1})$ has dimension $r-1$ almost surely. By $\Or(k)$-invariance of $\sigma_{k-1}$, conditioned on $x_1,\dots,x_{r-1}$, the squared distance $D_r \coloneqq \dist(x_r, V_{r-1})^2$ is distributed as the sum of squares of $k-r+1$ coordinates of a uniform unit vector on $S^{k-1}$, hence $D_r \sim \operatorname{Beta}(\frac{k-r+1}{2}, \frac{r-1}{2})$ independently of $x_1,\dots,x_{r-1}$. Using $\E[B^2] = \frac{a(a+1)}{(a+b)(a+b+1)}$ for $B \sim \operatorname{Beta}(a,b)$ with $a = \frac{k-r+1}{2}$ and $a+b = \frac{k}{2}$, we obtain $\E[D_r^2] = \frac{(k-r+1)(k-r+3)}{k(k+2)}$. Setting $j = k-r+1$ gives the telescoping product
+\begin{equation*}
+  E_k \;=\; \prod_{j=1}^k \frac{j(j+2)}{k(k+2)} \;=\; \frac{k!\,\cdot\,\frac{1}{2}(k+2)!}{k^k(k+2)^k} \;=\; \frac{k!\,(k+2)!}{2\,k^k(k+2)^k}.
+\end{equation*}
+
+For~\eqref{eq:universal-c2}, expand $(\sigma_{k-1} + \delta)^{\otimes k}$ by powers of $\delta$. At order $r=1$, by $\Or(k)$-invariance of $\sigma_{k-1}^{\otimes(k-1)}$, the marginal $\int \det(x_1,x_2,\dots,x_k)^4\,d\sigma(x_2)\cdots d\sigma(x_k)$ is constant in $x_1 \in S^{k-1}$ and therefore integrates to zero against $\delta$ (since $\int 1\,d\delta = 0$). At order $r=2$, the two-point kernel $K_k(x_1 \cdot x_2) \coloneqq \int \det(x_1,x_2,x_3,\dots,x_k)^4\,d\sigma(x_3)\cdots d\sigma(x_k)$ factors by orthogonal projection onto $\operatorname{span}(x_1,x_2)^\perp$ as
+\begin{equation*}
+  K_k(x_1 \cdot x_2) \;=\; A_k\,\bigl(1 - (x_1 \cdot x_2)^2\bigr)^2,
+\end{equation*}
+for a constant $A_k > 0$ fixed by $\E_{x_1,x_2\sim\sigma}[K_k(x_1\cdot x_2)] = E_k$. Since $t = x_1 \cdot x_2$ has $\E[t^2] = \frac{1}{k}$ and $\E[t^4] = \frac{3}{k(k+2)}$, we have $\E[(1-t^2)^2] = 1 - \frac{2}{k} + \frac{3}{k(k+2)} = \frac{(k-1)(k+1)}{k(k+2)}$ (Lean~4, \texttt{t11}), giving $A_k = \frac{k(k+2)}{(k-1)(k+1)}E_k$. Expanding $(1 - (x_1\cdot x_2)^2)^2 = 1 - 2(x_1\cdot x_2)^2 + (x_1\cdot x_2)^4$, the degree-$0$ and degree-$2$ terms vanish identically against $\delta \otimes \delta$ because $\mu \in \mathcal{P}_{\mathrm{iso}}(S^{k-1})$, while the degree-$4$ term yields $\iint (x_1\cdot x_2)^4\,d\delta(x_1)\,d\delta(x_2) = \|\int x^{\otimes 4}\,d\delta\|_F^2 = k^{-4}\|H_4\|_F^2$. Multiplying by $\binom{k}{2} = \frac{k(k-1)}{2}$ yields
+\begin{equation*}
+  \binom{k}{2} A_k \frac{\|H_4\|_F^2}{k^4} \;=\; \frac{k(k-1)}{2} \cdot \frac{k(k+2)}{(k-1)(k+1)} E_k \cdot \frac{\|H_4\|_F^2}{k^4} \;=\; \frac{k+2}{2\,k^2(k+1)}\,E_k\,\|H_4\|_F^2,
+\end{equation*}
+establishing~\eqref{eq:universal-c2} (Lean~4, \texttt{t12}--\texttt{t13}).
+\end{proof}
+
+We now specialize to $k=3$ ($S^2$), where the expansion~\eqref{eq:universal-c2} terminates exactly at order $r=3$. For symmetric $4$-tensors $A, B, C \in \Sym^4(\R^3)$, define the $\SO(3)$-invariant symmetric trilinear form
+\begin{equation}\label{eq:phi-def}
+  \Phi(A, B, C) \;\coloneqq\; \sum_{a,b,c \in \{1,2,3\}^4} A_{a} B_{b} C_{c} \prod_{s=1}^4 \varepsilon_{a_s b_s c_s}, \qquad \Phi(A) \;\coloneqq\; \Phi(A, A, A),
+\end{equation}
+where $\varepsilon_{ijk}$ is the $3\times 3$ Levi-Civita symbol. Since $\det(x,y,z)^4 = \bigl(\sum_{i,j,l}\varepsilon_{ijl} x_i y_j z_l\bigr)^4$, we have the exact identity $\Phi(M_4(\mu)) = 9^3\,\E_{\mu^{\otimes 3}}[\det(x,y,z)^4] = 729\,\E_{\mu^{\otimes 3}}[\det(x,y,z)^4]$. By Lemma~\ref{lem:haar-c2} ($E_3 = \frac{8}{75}$ and $\frac{k+2}{2k^2(k+1)} = \frac{5}{72}$),
+\begin{equation}\label{eq:phi-cubic-decomp}
+  \Phi(M_4) \;=\; \frac{1944}{25} \;+\; \frac{27}{5}\,\|H_4\|_F^2 \;+\; \Phi(H_4).
+\end{equation}
+To control the potentially negative cubic term $\Phi(H_4)$, for each $u \in \mathcal{H}_4(\R^3)$ let $M_u \in \Sym(\mathcal{H}_4(\R^3))$ denote the symmetric slice operator defined by $\langle v, M_u w \rangle_F = \Phi(u, v, w)$ for all $v, w \in \mathcal{H}_4(\R^3)$.
+
+\begin{lemma}[Exact $\SO(3)$-Schur Slice Norm on $\mathcal{H}_4(\R^3)$]\label{lem:schur-slice}
+For every $u \in \mathcal{H}_4(\R^3)$, the Frobenius norm of the slice operator $M_u$ satisfies
+\begin{equation}\label{eq:schur-572}
+  \|M_u\|_F^2 \;=\; \frac{572}{245}\,\|u\|_F^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Identify a homogeneous degree-$4$ harmonic polynomial $P(x,y,z) = \sum_{a+b+c=4} c_{a,b,c} x^a y^b z^c$ with the unique symmetric $4$-tensor $T \in \mathcal{H}_4(\R^3)$ satisfying $P(x) = \langle T, x^{\otimes 4}\rangle_F$, whose squared Frobenius norm is $\|T\|_F^2 = \sum_{a+b+c=4} c_{a,b,c}^2 / \binom{4}{a,b,c}$. Under the orthogonal action of $\SO(3)$, $\mathcal{H}_4(\R^3)$ is the irreducible $9$-dimensional spin-$4$ representation, and $(u, v) \mapsto \Tr(M_u M_v)$ is an $\SO(3)$-invariant symmetric bilinear form on $\mathcal{H}_4(\R^3)$ (since $\varepsilon_{ijk}$ is $\SO(3)$-invariant). By Schur's lemma, there exists a single constant $\kappa \ge 0$ such that $\|M_u\|_F^2 = \Tr(M_u^2) = \kappa \|u\|_F^2$ for all $u \in \mathcal{H}_4(\R^3)$.
+
+Consider the standard orthogonal basis $\{u_0, \dots, u_8\}$ of $\mathcal{H}_4(\R^3)$ with exact squared Frobenius norms $n_j = \|u_j\|_F^2$:
+\begin{align*}
+  u_0 &= 35z^4 - 30z^2 r^2 + 3r^4\;(n_0=280), &
+  u_1 &= xz(7z^2 - 3r^2)\;(n_1=7), \\
+  u_2 &= yz(7z^2 - 3r^2)\;(n_2=7), &
+  u_3 &= (x^2-y^2)(7z^2-r^2)\;(n_3=14), \\
+  u_4 &= 2xy(7z^2-r^2)\;(n_4=14), &
+  u_5 &= z(x^3 - 3xy^2)\;(n_5=1), \\
+  u_6 &= z(3x^2y - y^3)\;(n_6=1), &
+  u_7 &= x^4 - 6x^2y^2 + y^4\;(n_7=8), \\
+  u_8 &= 4x^3y - 4xy^3\;(n_8=8),
+\end{align*}
+where $r^2 = x^2+y^2+z^2$. Evaluate $\kappa = \|M_{u_5}\|_F^2$ at the unit vector $u_5 = x^3 z - 3xy^2 z$ ($\|u_5\|_F^2 = \frac{1}{4} + \frac{9}{12} = 1$). By $z$-parity and azimuthal $m$-selection rules ($m(u_5) = \pm 3$), only five upper-triangular index pairs $(j \le k)$ have nonzero contraction $c_{jk} \coloneqq \Phi(u_5, u_j, u_k)$:
+\begin{equation*}
+  (j,k) \in \{(0,5),\, (1,3),\, (1,7),\, (2,4),\, (2,8)\}
+  \quad\text{with}\quad
+  c_{jk} = (-12,\; 2,\; -4,\; -2,\; -4).
+\end{equation*}
+Summing $2 c_{jk}^2 / (n_j n_k)$ over these five strictly off-diagonal pairs (and independently verified across all $9$ basis slices in Layer~1 Check~\texttt{C03} and Lean~4 \texttt{t01}) yields
+\begin{align*}
+  \kappa
+  &= 2\!\left(\frac{144}{280 \cdot 1} + \frac{4}{7 \cdot 14} + \frac{16}{7 \cdot 8} + \frac{4}{7 \cdot 14} + \frac{16}{7 \cdot 8}\right) \\
+  &= 2\!\left(\frac{18}{35} + \frac{4}{49} + \frac{4}{7}\right)
+  \;=\; \frac{2(126 + 20 + 140)}{245} \;=\; \frac{572}{245}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Unconditional Sylvester--Busemann $L^4$ Extremum on $S^2$ and Universal $\Gr(3,\R^m)$ Floor]\label{thm:gr3-main}
+For every isotropic probability measure $\mu \in \mathcal{P}_{\mathrm{iso}}(S^2)$,
+\begin{equation}\label{eq:s2-extremum}
+  \E_{\mu^{\otimes 3}}\!\bigl[\det(x,y,z)^4\bigr] \;\ge\; \frac{8}{75} \;+\; \frac{1}{135}\!\left(1 - \sqrt{\frac{1144}{1323}}\right)\!\|H_4(\mu)\|_F^2 \;\ge\; \frac{8}{75},
+\end{equation}
+with equality if and only if $\mu$ is a spherical $4$-design on $S^2$. Consequently, for every $m \ge 3$ and every $U \in \Gr(3,\R^m)$,
+\begin{equation}\label{eq:gr3-floor}
+  \|u_1 \wedge u_2 \wedge u_3\|_4^4 \;\ge\; \frac{324}{25\,m^3},
+\end{equation}
+with equality if and only if $U$ is equinorm ($\|r_i\|^2 = \frac{3}{m}$) and its $2m$ antipodal normalized rows $\{\pm r_i/\|r_i\|\}_{i=1}^m$ form a spherical $5$-design (projective $2$-design) on $S^2$.
+\end{theorem}
+
+\begin{proof}
+For any $\mu \in \mathcal{P}_{\mathrm{iso}}(S^2)$, since $|x \cdot y| \le 1$ on $S^2$, we have $(x\cdot y)^4 \le (x\cdot y)^2$. Taking expectations over $x,y \sim \mu$ yields the one-line Welch ceiling
+\begin{equation}\label{eq:welch-s2}
+  \|M_4\|_F^2 \;=\; 81\,\E_{\mu^{\otimes 2}}\!\bigl[(x\cdot y)^4\bigr] \;\le\; 81\,\E_{\mu^{\otimes 2}}\!\bigl[(x\cdot y)^2\bigr] \;=\; 81\,\Tr\!\bigl(\E_\mu[xx^T]^2\bigr) \;=\; 81 \cdot \frac{1}{3} \;=\; 27.
+\end{equation}
+Since $M_{\mathrm{iso}} = \frac{9}{5}(x^2+y^2+z^2)^2$ has $\|M_{\mathrm{iso}}\|_F^2 = 3\cdot(\frac{9}{5})^2 + 3\cdot\frac{(18/5)^2}{6} = \frac{81}{5}$ and $H_4 \perp M_{\mathrm{iso}}$, it follows that
+\begin{equation}\label{eq:h4-welch-bound}
+  \|H_4\|_F^2 \;=\; \|M_4\|_F^2 - \|M_{\mathrm{iso}}\|_F^2 \;\le\; 27 - \frac{81}{5} \;=\; \frac{54}{5}.
+\end{equation}
+Now bound $|\Phi(H_4)|$ via Cauchy--Schwarz, Lemma~\ref{lem:schur-slice}, and~\eqref{eq:h4-welch-bound}:
+\begin{align*}
+  |\Phi(H_4)|
+  &= \bigl|\langle H_4, M_{H_4} H_4 \rangle_F\bigr|
+  \;\le\; \|M_{H_4}\|_{\mathrm{op}}\,\|H_4\|_F^2
+  \;\le\; \|M_{H_4}\|_F\,\|H_4\|_F^2 \\
+  &= \sqrt{\frac{572}{245}}\,\|H_4\|_F^3
+  \;\le\; \sqrt{\frac{572}{245}\cdot\frac{54}{5}}\,\|H_4\|_F^2
+  \;=\; \frac{27}{5}\sqrt{\frac{1144}{1323}}\,\|H_4\|_F^2.
+\end{align*}
+Because $1144 < 1323$ (exact rational gap $\frac{179}{1323} > 0$, Lean~4 \texttt{t02}--\texttt{t03}), substituting into~\eqref{eq:phi-cubic-decomp} and dividing by $729$ gives~\eqref{eq:s2-extremum}, with equality if and only if $H_4(\mu) = 0$ (i.e., $\mu$ is a spherical $4$-design). Combining~\eqref{eq:s2-extremum} with Theorem~\ref{thm:john-barthe} ($k=3$: $\frac{3^6}{3!\,m^3}\cdot\frac{8}{75} = \frac{324}{25m^3}$, Lean~4 \texttt{t07}) yields~\eqref{eq:gr3-floor} and its rigidity characterization.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_gr3_phase_transition_schur.pdf}
+  \caption{(a) Arithmetic-geometric phase transition of $m^3 \min_{U \in \Gr(3,\R^m)} \|u_1 \wedge u_2 \wedge u_3\|_4^4$: exact Hodge duals at $m \in \{3,4,5\}$, exact spherical $5$-design saturation at $m \in \{6,9,10,12,15\}$, and strict non-equinorm gaps at the design-obstructed dimensions $m \in \{7,8\}$ (inset). (b) Unconditional Schur--Welch stability funnel for $\Phi(M_4)$ on $\mathcal{H}_4(\R^3)$, bounded by the Welch ceiling $\|H_4\|_F^2 \le \frac{54}{5}$ and compared against the exact octahedron and cube rays.}
+  \label{fig:gr3-schur}
+\end{figure}
+
+\begin{proposition}[Polytopal Extremals and Arithmetic-Geometric Phase Transition across $m \ge 3$]\label{prop:phase-transition}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Octahedron and Cube Extremals:} On $S^2$, the octahedron ($3$ axes, $m=3$) saturates the Welch ceiling with $\|H_{\mathrm{oct}}\|_F^2 = \frac{54}{5}$, $\Phi(H_{\mathrm{oct}}) = +\frac{648}{25}$, and $\Phi(M_{\mathrm{oct}}) = 162$, while the cube ($4$ axes, $m=4$) attains $\|H_{\mathrm{cube}}\|_F^2 = \frac{24}{5}$, $\Phi(H_{\mathrm{cube}}) = -\frac{192}{25}$, and $\Phi(M_{\mathrm{cube}}) = 96$. Both satisfy the exact extremal cubic ratio
+  \begin{equation*}
+    \frac{\Phi(H_{\mathrm{oct}})}{\|H_{\mathrm{oct}}\|_F^3} \;=\; +\sqrt{\frac{8}{15}}, \qquad \frac{\Phi(H_{\mathrm{cube}})}{\|H_{\mathrm{cube}}\|_F^3} \;=\; -\sqrt{\frac{8}{15}}.
+  \end{equation*}
+  Along the octahedral/cubic ray (and wherever $|\Phi(H)| \le \sqrt{8/15}\,\|H\|_F^3$, as observed numerically on the entire unit sphere of $\mathcal{H}_4(\R^3)$), the stability slope sharpens to $\frac{27}{5} - \sqrt{\frac{8}{15}\cdot\frac{54}{5}} = \frac{27}{5} - \frac{12}{5} = 3$ (Lean~4, \texttt{t04}--\texttt{t06}).
+  \item \textbf{Exact Regimes across $m \ge 3$:} The universal floor $\frac{324}{25m^3}$ exhibits three regimes:
+  \begin{itemize}
+    \item \emph{Exact Hodge-dual regime ($m \in \{3,4,5\}$, below the Delsarte--Goethals--Seidel bound $\binom{4}{2}=6$~\cite{delsarte1977spherical}):} By Corollary~\ref{cor:k2-hodge}, $\min_{\Gr(3,\R^3)} = 1$ (octahedron), $\min_{\Gr(3,\R^4)} = \frac{1}{4}$ (cube, dual to $\Gr(1,4)$), and $\min_{\Gr(3,\R^5)} = \frac{3}{25}$ (orthogonal complement of the regular pentagon in $\Gr(2,5)$).
+    \item \emph{Exact spherical $5$-design saturation:} Attained over $\Q(\sqrt{5})$ by the icosahedron ($m=6$, $\frac{3}{50}$), dodecahedron ($m=10$, $\frac{81}{6250}$), and icosidodecahedron ($m=15$, $\frac{12}{3125}$), as well as all non-negative integer combinations $m = 6a + 10b$ (by block-orthogonal superposition of rotated frames) and the $18$-point antipodal spherical $5$-design at $m=9$ ($\frac{4}{225}$~\cite{reznick1995some,hardin1996mclaren}).
+    \item \emph{Strict arithmetic-geometric obstruction ($m \in \{7,8\}$):} Since no antipodal spherical $5$-design of $14$ or $16$ points exists on $S^2$~\cite{reznick1995some,hardin1996mclaren}, Theorem~\ref{thm:gr3-main} guarantees strict inequality $\min_{\Gr(3,\R^m)} \|u_1\wedge u_2\wedge u_3\|_4^4 > \frac{324}{25m^3}$ for $m \in \{7,8\}$. High-precision BFGS minimization (Table~\ref{tab:gr3-landscape}) reveals non-equinorm symmetry breaking with row-norm spreads $1.02\times 10^{-2}$ ($m=7$) and $3.41\times 10^{-2}$ ($m=8$).
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Exact and numerical landscape of $\min_{U \in \Gr(3,\R^m)} \|u_1\wedge u_2\wedge u_3\|_4^4$ vs.\ the universal floor $C_3/m^3 = 324/(25m^3)$ (Theorem~\ref{thm:gr3-main} and Proposition~\ref{prop:phase-transition}).}
+\label{tab:gr3-landscape}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+$m$ & Regime & $\min \|u_1\wedge u_2\wedge u_3\|_4^4$ & Floor $324/(25m^3)$ & $m^3 \min$ & Minimizer \\
+\midrule
+$3$  & Hodge ($<6$) & $1$ (exact) & $12/25 = 0.480000$ & $27.000000$ & Octahedron ($\Gr(0,3)$) \\
+$4$  & Hodge ($<6$) & $1/4 = 0.250000$ (exact) & $81/400 = 0.202500$ & $16.000000$ & Cube ($\Gr(1,4)$ dual) \\
+$5$  & Hodge ($<6$) & $3/25 = 0.120000$ (exact) & $324/3125 = 0.103680$ & $15.000000$ & Pentagon$^\perp$ ($\Gr(2,5)$ dual) \\
+$6$  & $5$-design   & $3/50 = 0.060000$ (exact) & $3/50 = 0.060000$ & $12.960000$ & Icosahedron ($\Q(\sqrt{5})$) \\
+$7$  & Obstructed   & $0.037823$ (num.) & $324/8575 \approx 0.037784$ & $12.973239$ & Non-equinorm ($+0.0132$) \\
+$8$  & Obstructed   & $0.025455$ (num.) & $81/3200 \approx 0.025313$ & $13.033063$ & Non-equinorm ($+0.0731$) \\
+$9$  & $5$-design   & $4/225 \approx 0.017778$ (exact) & $4/225 \approx 0.017778$ & $12.960000$ & $18$-pt $S^2$ $5$-design \\
+$10$ & $5$-design   & $81/6250 = 0.012960$ (exact) & $81/6250 = 0.012960$ & $12.960000$ & Dodecahedron ($\Q(\sqrt{5})$) \\
+$15$ & $5$-design   & $12/3125 = 0.003840$ (exact) & $12/3125 = 0.003840$ & $12.960000$ & Icosidodecahedron ($\Q(\sqrt{5})$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal Constants \texorpdfstring{$C_k$}{Ck}, \texorpdfstring{$D_4$}{D4} Saturation, and Divergent \texorpdfstring{$\Theta(k^2)$}{Theta(k2)} Ceilings on \texorpdfstring{$\Lambda^k(\Or(m))$}{Lambda-k(O(m))}}
+
+Define the universal spherical $4$-design constant in exterior degree $k \ge 1$ by substituting $E_k$ from Lemma~\ref{lem:haar-c2} into Theorem~\ref{thm:john-barthe}:
+\begin{equation}\label{eq:ck-def}
+  C_k \;\coloneqq\; \frac{k^{2k}}{k!}\,E_k \;=\; \frac{k^k\,(k+2)!}{2\,(k+2)^k}.
+\end{equation}
+Summing~\eqref{eq:john-barthe-main} over all $\binom{m}{k}$ orthonormal $k$-column blocks of an orthogonal matrix $Q \in \Or(m)$ relates the Grassmannian constant $C_k$ directly to the entrywise $\ell^4$ norm of the $k$-th exterior power $\Lambda^k(Q) \in \Or(\binom{m}{k})$ via $\frac{C_k}{m^k}\binom{m}{k} = \frac{C_k}{k!}\prod_{j=0}^{k-1}(1 - \frac{j}{m})$.
+
+\begin{theorem}[Universal Design Constants, $D_4$ Saturation, and Divergent $\Theta(k^2)$ Barrier]\label{thm:divergent-ck}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Divergent Quadratic Scaling:} For every $k \ge 1$,
+  \begin{equation}\label{eq:ck-diverge}
+    \frac{C_k}{k!} \;=\; \frac{(k+1)(k+2)}{2\,(1 + 2/k)^k} \;>\; \frac{(k+1)(k+2)}{2\,e^2}, \qquad \lim_{k\to\infty} \frac{C_k}{k!\,k^2} \;=\; \frac{1}{2e^2} \approx 0.067668.
+  \end{equation}
+  In particular, the spherical $4$-design $\ell^4$ value on $\Lambda^k(\Or(m))$ grows strictly with $k$ and diverges as $\Theta(k^2)$ as $k \to \infty$ (Table~\ref{tab:universal-ck}).
+  \item \textbf{Exact $D_4$ $24$-Cell Saturation at $k=4, m=12$:} Let $U_{D_4} \in \Gr(4,\R^{12})$ be the rational equinorm tight frame formed by scaling the $12$ antipodal axes of the $D_4$ root system $\{(\pm 1, \pm 1, 0, 0)\text{ and permutations}\}$ by $1/\sqrt{6}$. Then $U_{D_4}$ is an exact antipodal spherical $5$-design on $S^3$ (above the tight DGS lower bound $\binom{5}{2}=10$~\cite{bannai1979tight}) satisfying
+  \begin{equation*}
+    \|u_1 \wedge u_2 \wedge u_3 \wedge u_4\|_4^4 \;=\; \frac{5760}{6^8} \;=\; \frac{5}{1458} \;=\; \frac{C_4}{12^4}, \qquad \E_{\mu_{D_4}^{\otimes 4}}[\det^4] \;=\; \frac{5}{192} \;=\; E_4,
+  \end{equation*}
+  strictly beating the $4$-cross-polytope ($\frac{3}{32} = \frac{18}{5}E_4$), $4$-simplex ($\frac{375}{8192} = \frac{225}{128}E_4$), and $4$-cube ($\frac{33}{1024} = \frac{99}{80}E_4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows immediately from~\eqref{eq:ck-def}, since $(1 + 2/k)^k$ increases strictly to $e^2$ as $k \to \infty$, so $(1+2/k)^k < e^2$ for all $k \ge 1$. For Part~(2), each coordinate appears with weight $\pm 1$ in exactly $6$ of the $12$ root axes $v_i$, giving $\sum_{i=1}^{12} v_i v_i^T = 6 I_4$, so $U_{D_4}^T U_{D_4} = I_4$ with $\|r_i\|^2 = \frac{2}{6} = \frac{1}{3}$. Direct exact integer summation over all $12$ axes yields $\sum_{i=1}^{12} v_{i,a} v_{i,b} v_{i,c} v_{i,d} = 2(\delta_{ab}\delta_{cd} + \delta_{ac}\delta_{bd} + \delta_{ad}\delta_{bc})$, matching the Haar fourth moment $12 \cdot 2^2 \cdot \frac{1}{24}(\delta_{ab}\delta_{cd}+\dots)$ identically; summing the fourth powers of all $\binom{12}{4} = 495$ integer $4\times 4$ minors gives $5760$, hence $\|u_1\wedge u_2\wedge u_3\wedge u_4\|_4^4 = 5760 / 6^8 = \frac{5}{1458} = \frac{640/9}{12^4}$ (Layer~1 Check~\texttt{C08} and Lean~4 \texttt{t15}).
+\end{proof}
+
+\begin{corollary}[Unconditional $\Lambda^3(\Or(m))$ Non-Hadamard Floor and $\Or(20)$ Separation]\label{cor:lambda3-om}
+For every $m \ge 3$ and every orthogonal matrix $Q \in \Or(m)$,
+\begin{equation}\label{eq:lambda3-floor}
+  \|\Lambda^3(Q)\|_4^4 \;\ge\; \frac{54}{25}\left(1 - \frac{1}{m}\right)\left(1 - \frac{2}{m}\right) \;\xrightarrow{\;m\to\infty\;}\; \frac{54}{25} \;=\; 2.16 \;>\; \frac{3}{2} \;>\; 1.
+\end{equation}
+In particular, at $m=6$ every $Q \in \Or(6)$ satisfies $\|\Lambda^3(Q)\|_4^4 \ge \frac{6}{5} > 1$, strictly separating the $15$-dimensional Lie subgroup $\Lambda^3(\Or(6)) \subset \Or(20)$ from every real $20\times 20$ Hadamard matrix $H_{20}/\sqrt{20}$ (which satisfies $\|H_{20}/\sqrt{20}\|_4^4 = 1$).
+\end{corollary}
+
+\begin{proof}
+Each of the $\binom{m}{3}$ columns of $\Lambda^3(Q)$ consists of the Pl\"ucker coordinates of a $3$-column orthonormal block $U_S \in \Gr(3,\R^m)$. Applying Theorem~\ref{thm:gr3-main} to every block and summing over all $\binom{m}{3}$ blocks yields
+\begin{equation*}
+  \|\Lambda^3(Q)\|_4^4 \;=\; \sum_{|S|=3} \|U_S\|_4^4 \;\ge\; \binom{m}{3}\frac{324}{25m^3} \;=\; \frac{54}{25}\left(1 - \frac{1}{m}\right)\left(1 - \frac{2}{m}\right).
+\end{equation*}
+At $m=6$, $\frac{54}{25}\cdot\frac{5}{6}\cdot\frac{4}{6} = \frac{6}{5} > 1$ (Lean~4, \texttt{t16}--\texttt{t17}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Universal Haar moments $E_k$, Grassmannian $4$-design constants $C_k$, asymptotic $\Lambda^k(\Or(m))$ non-Hadamard barriers $C_k/k!$, quadratic stability ratios $c_2(k)/E_k$, and DGS cardinality floors $\binom{k+1}{2}$.}
+\label{tab:universal-ck}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$k$ & $E_k = \E_{\sigma}[\det^4]$ & $C_k = \frac{k^k(k+2)!}{2(k+2)^k}$ & $C_k/k!$ (exact) & $C_k/k!$ (dec.) & $c_2(k)/E_k$ & DGS $\binom{k+1}{2}$ \\
+\midrule
+$1$ & $1$ & $1$ & $1$ & $1.000000$ & --- & $1$ \\
+$2$ & $3/8$ & $3$ & $3/2$ & $1.500000$ & $1/6$ & $3$ \\
+$3$ & $8/75$ & $324/25$ & $54/25$ & $2.160000$ & $5/72$ & $6$ \\
+$4$ & $5/192$ & $640/9$ & $80/27$ & $2.962963$ & $3/80$ & $10$ ($D_4$ at $12$) \\
+$5$ & $1728/300125$ & $1125000/2401$ & $9375/2401$ & $3.904623$ & $7/300$ & $15$ \\
+$6$ & $175/147456$ & $229635/64$ & $5103/1024$ & $4.983398$ & $1/63$ & $21$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_divergent_non_hadamard_exterior.pdf}
+  \caption{(a) Divergent quadratic scaling of the spherical $4$-design $\ell^4$ ceiling $C_k/k! \sim \frac{k^2}{2e^2}$ on $\Lambda^k(\Or(m))$ for $k=1,\dots,10$ (Theorem~\ref{thm:divergent-ck}). (b) Comparison on $\Lambda^3(\Or(m))$ between the unconditional floor $\frac{54}{25}(1-\frac{1}{m})(1-\frac{2}{m}) \to 2.16$ (Corollary~\ref{cor:lambda3-om}), the exact Hadamard family $\Lambda^3(H_m/\sqrt{m}) = \frac{8}{3}(1-\frac{1}{m})(1-\frac{2}{m})$ (Theorem~\ref{thm:hadamard-lambda3}), and the Grover family $\Lambda^3(G_m)$ (Theorem~\ref{thm:grover-all-k}).}
+  \label{fig:divergent-exterior}
+\end{figure}
+
+\section{Higher-Exterior Weighing Laws and Coupled Trace Identity}
+
+Recall that a real \emph{weighing matrix} $W(N, w)$ is an $N \times N$ matrix with entries in $\{-1, 0, +1\}$ satisfying $W W^T = w I_N$~\cite{geramita1979orthogonal}. Remarkably, higher exterior powers of both real Hadamard matrices and Grover reflections generate exact infinite hierarchies of weighing matrices with closed-form $\ell^4$ and $\ell^1$ norms.
+
+\begin{theorem}[Hadamard $\Lambda^3$ Weighing Law]\label{thm:hadamard-lambda3}
+For every real Hadamard matrix $H_m \in \{\pm 1\}^{m\times m}$ ($4 \mid m$), every $3\times 3$ minor of $H_m$ lies in $\{-4, 0, +4\}$. Consequently, the third exterior power is an exact scaled weighing matrix:
+\begin{equation}\label{eq:hadamard-lambda3}
+  \Lambda^3\!\left(\frac{H_m}{\sqrt{m}}\right) \;=\; \frac{4}{m^{3/2}}\,W\!\left(\binom{m}{3},\; \frac{m^3}{16}\right), \qquad \left\|\Lambda^3\!\left(\frac{H_m}{\sqrt{m}}\right)\right\|_4^4 \;=\; \frac{8}{3}\left(1 - \frac{1}{m}\right)\left(1 - \frac{2}{m}\right).
+\end{equation}
+Thus every Hadamard matrix exceeds the unconditional $\Lambda^3(\Or(m))$ design floor~\eqref{eq:lambda3-floor} by the exact universal factor $\frac{8/3}{54/25} = \frac{100}{81} \approx 1.234568$ for all $4 \mid m$.
+\end{theorem}
+
+\begin{proof}
+Let $M \in \{\pm 1\}^{3\times 3}$ be any $3\times 3$ submatrix of $H_m$. Negating rows and columns as needed preserves $|\det M|$ and normalizes the first row and first column of $M$ to $+1$. Subtracting the first row from rows $2$ and $3$ yields $\begin{psmallmatrix} 1 & 1 & 1 \\ 0 & a & b \\ 0 & c & d \end{psmallmatrix}$ with $a,b,c,d \in \{0, -2\}$, whose determinant $ad - bc$ belongs strictly to $\{-4, 0, +4\}$ (also verified exhaustively over all $2^9 = 512$ binary sign matrices in Lean~4, \texttt{t23}). Since $\Lambda^3(H_m/\sqrt{m})$ is orthogonal, every row $r$ satisfies $\sum_c (d_{rc}/m^{3/2})^2 = 1$, i.e., $\sum_c d_{rc}^2 = m^3$. Because each $d_{rc}^2 \in \{0, 16\}$, every row and column contains exactly $w = m^3/16$ nonzero entries, all equal to $\pm 4/m^{3/2}$, proving~\eqref{eq:hadamard-lambda3} and giving $\|\Lambda^3(H_m/\sqrt{m})\|_4^4 = \binom{m}{3}\cdot\frac{m^3}{16}\cdot\frac{4^4}{m^6} = \frac{8}{3}(1-\frac{1}{m})(1-\frac{2}{m})$ (Lean~4, \texttt{t24}--\texttt{t27}).
+\end{proof}
+
+\begin{theorem}[All-$k$ Grover Exterior Norm Law and Twin Weighing Families]\label{thm:grover-all-k}
+Let $G_m = I_m - \frac{2}{m} J_m \in \Or(m)$ be the $m$-dimensional Grover reflection ($J_m = \mathbf{1}\mathbf{1}^T$). For all integers $1 \le k \le m$, every entry of $\Lambda^k(G_m)$ indexed by $k$-subsets $R, C \subset \{1,\dots,m\}$ satisfies
+\begin{equation*}
+  \bigl|\Lambda^k(G_m)_{R,C}\bigr| \;=\;
+  \begin{cases}
+    \left|1 - \frac{2k}{m}\right|, & |R \cap C| = k \text{ (1 diagonal entry per row)}, \\[4pt]
+    \frac{2}{m}, & |R \cap C| = k-1 \text{ ($k(m-k)$ entries per row)}, \\[4pt]
+    0, & |R \cap C| \le k-2.
+  \end{cases}
+\end{equation*}
+Consequently,
+\begin{align}\label{eq:grover-all-k}
+  \|\Lambda^k(G_m)\|_4^4 &\;=\; \binom{m}{k}\!\left[\left(1 - \frac{2k}{m}\right)^4 + \frac{16\,k(m-k)}{m^4}\right], \\
+  \|\Lambda^k(G_m)\|_1 &\;=\; \binom{m}{k}\!\left(\left|1 - \frac{2k}{m}\right| + \frac{2k(m-k)}{m}\right), \nonumber
+\end{align}
+and for every $k \ge 1$ the Grover reflection generates two exact infinite weighing-matrix families:
+\begin{equation}\label{eq:grover-twin-weighing}
+  \Lambda^k(G_{2k}) \;=\; \frac{1}{k}\,W\!\left(\binom{2k}{k},\; k^2\right), \qquad
+  \Lambda^k(G_{2k+2}) \;=\; \frac{1}{k+1}\,W\!\left(\binom{2k+2}{k},\; (k+1)^2\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $|R \cap C| = k$ ($R=C$), the matrix determinant lemma gives $\det(I_k - \frac{2}{m}\mathbf{1}_k\mathbf{1}_k^T) = 1 - \frac{2k}{m}$. For $|R \cap C| = k-1$, permuting rows and columns so the shared $k-1$ indices come first leaves $(G_m)_{R,C} = \diag(I_{k-1}, 0) - \frac{2}{m}\mathbf{1}_k\mathbf{1}_k^T$; subtracting the last row $-\frac{2}{m}\mathbf{1}_k^T$ from each of the first $k-1$ rows produces a lower-triangular block matrix with diagonal $(1,\dots,1,-\frac{2}{m})$, whose determinant has magnitude $\frac{2}{m}$. For $|R \cap C| \le k-2$, at least two rows belong to $R \setminus C$ and are identical copies of $-\frac{2}{m}\mathbf{1}_k^T$, so $\det((G_m)_{R,C}) = 0$. Counting $1$ subset with $|R\cap C|=k$ and $k(m-k)$ subsets with $|R\cap C|=k-1$ yields~\eqref{eq:grover-all-k}. At $m=2k$, the diagonal entry $1 - \frac{2k}{m} = 0$ vanishes identically and all $k^2$ nonzero entries per row equal $\pm\frac{1}{k}$; at $m=2k+2$, the diagonal magnitude $|1 - \frac{2k}{2k+2}| = \frac{1}{k+1}$ matches the off-diagonal magnitude $\frac{2}{2k+2} = \frac{1}{k+1}$, yielding $1 + k(k+2) = (k+1)^2$ nonzero entries of equal magnitude per row (Lean~4, \texttt{t28}--\texttt{t32}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_d4_24cell_and_grover_weighing.pdf}
+  \caption{(a) Exact $S^3$ ($k=4$) normalized determinant moments $\E_\mu[\det^4]/E_4$: the $D_4$ $24$-cell ($m=12$) achieves exact saturation ($1.000$), strictly below the $4$-cross-polytope ($3.600$), $4$-simplex ($1.758$), and $4$-cube ($1.238$) (Theorem~\ref{thm:divergent-ck}). (b) Exact $\ell^4$ norms of the twin infinite Grover weighing-matrix families $\Lambda^k(G_{2k})$ and $\Lambda^k(G_{2k+2})$ for $k=1,\dots,6$ (Theorem~\ref{thm:grover-all-k}).}
+  \label{fig:d4-grover}
+\end{figure}
+
+Finally, we record a universal matrix-trace identity expressing $\|\Lambda^2(Q)\|_4^4$ directly in terms of entrywise Hadamard powers $Q^{\circ p}$ ($[Q^{\circ p}]_{ij} = Q_{ij}^p$) for arbitrary $m\times m$ matrices $Q$, unifying row-column duality and yielding one-line evaluations for Hadamard and Grover families.
+
+\begin{theorem}[Coupled Exterior-Square Trace Identity]\label{thm:coupled-trace}
+For every real (not necessarily orthogonal) matrix $Q \in \R^{m\times m}$,
+\begin{equation}\label{eq:coupled-trace}
+  2\,\|\Lambda^2(Q)\|_4^4 \;=\; \bigl(\|Q\|_4^4\bigr)^2 \;-\; 4\,\Tr\!\bigl((Q^{\circ 3} Q^T)^2\bigr) \;+\; 3\,\bigl\|Q^{\circ 2}(Q^{\circ 2})^T\bigr\|_F^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Expanding the three terms on the right-hand side over all index quadruples $(i_1, i_2, j_1, j_2) \in \{1,\dots,m\}^4$ gives
+\begin{equation*}
+  \mathrm{RHS} \;=\; \sum_{i_1,i_2,j_1,j_2=1}^m \Bigl( Q_{i_1 j_1}^4 Q_{i_2 j_2}^4 - 4\,Q_{i_1 j_1}^3 Q_{i_2 j_1} Q_{i_2 j_2}^3 Q_{i_1 j_2} + 3\,Q_{i_1 j_1}^2 Q_{i_2 j_1}^2 Q_{i_1 j_2}^2 Q_{i_2 j_2}^2 \Bigr).
+\end{equation*}
+Whenever $i_1 = i_2$ or $j_1 = j_2$, all three monomials coincide identically, so their sum vanishes by the exact coefficient cancellation $1 - 4 + 3 = 0$ (Lean~4, \texttt{t33}). For the non-degenerate quadruples ($i_1 \ne i_2$ and $j_1 \ne j_2$), group the four ordered permutations $\{(i_1,i_2),(i_2,i_1)\} \times \{(j_1,j_2),(j_2,j_1)\}$ of each $2\times 2$ submatrix $\begin{psmallmatrix} a & b \\ c & d \end{psmallmatrix}$: the three terms contribute respectively $2(a^4 d^4 + b^4 c^4)$, $-8(a^3 b c d^3 + a b^3 c^3 d)$, and $+12 a^2 b^2 c^2 d^2$, whose sum equals $2(ad - bc)^4$ identically (Lean~4, \texttt{t34}--\texttt{t35}). Summing over all $\binom{m}{2}^2$ unordered $2\times 2$ minors establishes~\eqref{eq:coupled-trace}.
+\end{proof}
+
+\begin{remark}[Instant One-Line Hadamard Application]
+For any scaled Hadamard matrix $Q = H_m/\sqrt{m}$, we have $Q^{\circ 3} = \frac{1}{m}Q$ (so $Q^{\circ 3}Q^T = \frac{1}{m}I_m$ and $\Tr((Q^{\circ 3}Q^T)^2) = \frac{1}{m}$), $\|Q\|_4^4 = 1$, and $Q^{\circ 2}(Q^{\circ 2})^T = \frac{1}{m} J_m$ (so $\|Q^{\circ 2}(Q^{\circ 2})^T\|_F^2 = 1$). Theorem~\ref{thm:coupled-trace} immediately gives $2\|\Lambda^2(H_m/\sqrt{m})\|_4^4 = 1 - \frac{4}{m} + 3 = 4 - \frac{4}{m}$, i.e., $\|\Lambda^2(H_m/\sqrt{m})\|_4^4 = 2 - \frac{2}{m}$ (Lean~4, \texttt{t36}).
+\end{remark}
+
+\section{Five-Layer Formal and Computational Verification}
+
+All results in this paper are verified across five independent layers in the accompanying open-source repository:
+\begin{enumerate}
+  \item \textbf{Layer 1 (\texttt{verify\_grassmannian\_4designs\_exterior.py}):} AST-audited zero-float, zero-\texttt{complex}, zero-\texttt{ast.Div} exact arithmetic verifier over $\Q$ and $\Q(\sqrt{5})$ passing $16/16$ checks (\texttt{C01}--\texttt{C16}) and generating a SHA-256 \texttt{MANIFEST.json}.
+  \item \textbf{Layer 2 (\texttt{lean/GrassmannianSphericalDesigns.lean}):} Standalone zero-import constructive Lean~4.36.0 formalization compiling under \texttt{-DwarningAsError=true} with $36/36$ theorems (\texttt{t01}--\texttt{t36}), zero \texttt{sorryAx}, and zero \texttt{Classical.choice} (audited via \texttt{\#print axioms} on all $36$ theorems).
+  \item \textbf{Layer 3 (\texttt{tests/test\_adversarial.py}):} Adversarial \texttt{pytest} suite testing John--Barthe $\SL(k,\R)$ whitening convergence, Hodge duality, random Grassmannians $\Gr(3,\R^m)$ and isotropic $S^2$ ensembles, $D_4$ $24$-cell saturation, Hadamard and Grover exterior laws, random coupled trace identities, every entry of Tables~\ref{tab:gr3-landscape} and~\ref{tab:universal-ck}, and Lean source integrity.
+  \item \textbf{Layer 4 (\texttt{scripts/generate\_figures.py}):} Reproducible generation of Figures~\ref{fig:gr3-schur}--\ref{fig:d4-grover} at $300$~DPI.
+  \item \textbf{Layer 5 (\texttt{paper/main.tex}):} Self-contained LaTeX compilation with zero overfull boxes and zero warnings.
+\end{enumerate}
+
+\section{Open Problems}
+
+We close with three concrete open problems motivated by our framework:
+
+\begin{problem}[Global Extremality of Spherical $4$-Designs on $S^{k-1}$ for $k \ge 4$]\label{prob:k4-global}
+By Theorem~\ref{thm:john-barthe} and Lemma~\ref{lem:haar-c2}, every spherical $4$-design on $S^{k-1}$ is a strict local minimizer of $\E_{\mu^{\otimes k}}[\det^4]$ in $\mathcal{P}_{\mathrm{iso}}(S^{k-1})$ with exact positive quadratic curvature $\frac{k+2}{2k^2(k+1)}E_k$, and Theorem~\ref{thm:divergent-ck} verifies $D_4$ $24$-cell saturation at $k=4, m=12$. Does $\E_{\mu^{\otimes k}}[\det(x_1,\dots,x_k)^4] \ge E_k$ hold \emph{globally} for all $\mu \in \mathcal{P}_{\mathrm{iso}}(S^{k-1})$ at $k=4$ (and all $k \ge 4$), proving unconditional $\min_{\Gr(k,\R^m)}\|u_1\wedge\dots\wedge u_k\|_4^4 \ge C_k/m^k$ and $\|\Lambda^k(Q)\|_4^4 \ge \frac{C_k}{k!}\prod_{j=0}^{k-1}(1-\frac{j}{m})$?
+\end{problem}
+
+\begin{problem}[Exact Non-Equinorm Minimizers of $\Gr(3,\R^7)$ and $\Gr(3,\R^8)$]\label{prob:gr3-7-8}
+At the two design-obstructed dimensions $m \in \{7,8\}$ above the DGS bound $6$, numerical minimization breaks equal-norm symmetry and converges to $m^3 \min \approx 12.973239$ ($m=7$) and $13.033063$ ($m=8$), strictly above $C_3 = 12.96$. Determine exact algebraic coordinates and closed-form $\ell^4$ minima for $\Gr(3,\R^7)$ and $\Gr(3,\R^8)$, and decide whether their John--Barthe whitened images $\hat{\mu}$ exhibit a discrete symmetry group (such as $D_3$ or $D_4$).
+\end{problem}
+
+\begin{problem}[Sharp Global Cubic Constant $\sqrt{8/15}$ on $\mathcal{H}_4(\R^3)$ and Tight $\Lambda^3(\Or(m))$ Realizability]\label{prob:cubic-8-15}
+Prove analytically that $\max_{\|H\|_F=1, H \in \mathcal{H}_4(\R^3)} |\Phi(H)| = \sqrt{8/15}$ (attained by the octahedral and cubic $O_h$-invariants), sharpening the unconditional stability slope in~\eqref{eq:s2-extremum} to $\frac{1}{243}$ ($\Phi(M_4) \ge \frac{1944}{25} + 3\|H_4\|_F^2$). Independently, does there exist an orthogonal matrix $Q \in \Or(m)$ (for $m \ge 6$) whose $\binom{m}{3}$ three-column subspaces simultaneously approximate spherical $5$-designs so that $\liminf_{m\to\infty} \min_{Q \in \Or(m)} \|\Lambda^3(Q)\|_4^4 = \frac{54}{25}$, or is the true $\Lambda^3(\Or(m))$ asymptote strictly larger than $\frac{54}{25}$ due to inter-column coupling?
+\end{problem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
